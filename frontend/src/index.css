@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  background-color: #05070f;
+}
+
+* {
+  @apply antialiased;
+}
+
+body {
+  @apply bg-black text-white min-h-screen font-sans;
+}
+
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-aurora via-nebula to-white;
+}
+
+.glass-panel {
+  @apply bg-black/40 backdrop-blur-3xl border border-white/5 rounded-3xl;
+}
+
+.orb {
+  filter: blur(80px);
+  opacity: 0.6;
+}
+
+.noise-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('https://www.transparenttextures.com/patterns/asfalt-dark.png');
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.galaxy-layer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 15% 20%, rgba(120, 110, 255, 0.08), transparent 45%),
+              radial-gradient(circle at 85% 5%, rgba(255, 120, 180, 0.06), transparent 55%),
+              #010103;
+}
+
+.galaxy-layer canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0.8;
+}
+
+.hero-fade {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 190px;
+  background: linear-gradient(180deg, rgba(5, 7, 15, 0) 0%, rgba(5, 7, 15, 0.85) 60%, #05070f 100%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.section-stars {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px);
+  background-size: 140px 140px;
+  opacity: 0.15;
+  pointer-events: none;
+}

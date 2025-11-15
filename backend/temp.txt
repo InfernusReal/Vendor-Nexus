@@ -1,0 +1,51 @@
+import dotenv from 'dotenv';
+
+dotenv.config();
+
+export const config = {
+  // Server Configuration
+  nodeEnv: process.env.NODE_ENV || 'development',
+  port: parseInt(process.env.PORT || '8000'),
+
+  // Database Configuration
+  databaseUrl: process.env.DATABASE_URL || 'mysql://root:password@localhost:3306/vendor_portal',
+
+  // JWT Configuration
+  jwtSecret: process.env.JWT_SECRET || 'your-super-secret-jwt-key-change-this-in-production',
+  jwtExpiresIn: process.env.JWT_EXPIRES_IN || '24h',
+
+  // File Upload Configuration
+  maxFileSize: parseInt(process.env.MAX_FILE_SIZE || '10485760'), // 10MB
+  uploadPath: process.env.UPLOAD_PATH || './uploads',
+
+  // Redis Configuration
+  redisUrl: process.env.REDIS_URL || 'redis://localhost:6379',
+
+  // RabbitMQ Configuration
+  rabbitmqUrl: process.env.RABBITMQ_URL || 'amqp://localhost:5672',
+
+  // CORS Configuration
+  corsOrigin: process.env.CORS_ORIGIN || 'http://localhost:3000',
+
+  // Rate Limiting
+  rateLimitWindowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS || '900000'), // 15 minutes
+  rateLimitMaxRequests: parseInt(process.env.RATE_LIMIT_MAX_REQUESTS || '100'),
+
+  // Logging
+  logLevel: process.env.LOG_LEVEL || 'info',
+
+  // Security
+  bcryptRounds: 12,
+  
+  // Business Rules
+  defaultCurrency: 'USD',
+  maxAttachmentSize: 50 * 1024 * 1024, // 50MB
+  allowedFileTypes: ['pdf', 'doc', 'docx', 'png', 'jpg', 'jpeg', 'gif', 'xlsx', 'xls'],
+};
+
+// Validation
+if (!config.jwtSecret || config.jwtSecret === 'your-super-secret-jwt-key-change-this-in-production') {
+  console.warn('⚠️  Warning: Using default JWT secret. Please set JWT_SECRET environment variable.');
+}
+
+export default config;
